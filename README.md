@@ -1,59 +1,44 @@
-# 02PoliticalParties
+# 02-political-parties
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
+Cliente Angular de votación en tiempo real de partidos con gráfica (Chart.js) sobre WebSocket.
 
-## Development server
+## Stack
 
-To start a local development server, run:
+- Angular 21.2.0
+- TypeScript 5.9.2
+- RxJS 7.8.0
+- Chart.js 4.5.1
+- Vitest 4.0.8
 
-```bash
-ng serve
-```
+## Arquitectura
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- `WebSocketConnectionService` mantiene la conexión y reparte mensajes; el estado de la UI se actualiza con cada evento.
+- Chart.js se registra en `main.ts`.
 
-## Code scaffolding
+### Estructura
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Ruta | Contenido |
+|---|---|
+| `src/app/live-chart/` | Página, BarChart y formularios |
+| `src/app/web-sockets/` | Servicio de conexión y tipos de mensajes |
+| `src/app/types/` | Tipos de dominio |
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Puesta en marcha
 
 ```bash
-ng build
+pnpm install
+pnpm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Scripts
 
-## Running unit tests
+| Comando | Ejecuta |
+|---|---|
+| `pnpm start` | `ng serve` |
+| `pnpm run build` | `ng build` |
+| `pnpm run watch` | `ng build --watch --configuration development` |
+| `pnpm test` | `ng test` |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Notas
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Requiere `Bun-Servers/02-political-parties` corriendo en `localhost:3200`.
